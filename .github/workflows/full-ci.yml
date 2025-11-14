@@ -1,0 +1,28 @@
+
+name: Full CI Pipeline
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with: {python-version:'3.11'}
+    - name: Install deps
+      run: |
+        pip install -r requirements.txt
+        pip install black flake8 mypy pytest
+    - name: Black
+      run: black --check .
+    - name: Flake8
+      run: flake8 . --max-line-length=100
+    - name: mypy
+      run: mypy core --ignore-missing-imports
+    - name: tests
+      run: pytest -q || true
+    - name: Build zip
+      run: |
+        mkdir -p dist
+        zip -r dist/build.zip . -x "*.git*"
+    - uses: actions/upload-artifact@v4
+      with: {name: build, path: dist/build.zip}

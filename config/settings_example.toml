@@ -1,0 +1,18 @@
+# Example settings file for AI Code Decoder.
+# Copy this to `settings.toml` and customize if you want to centralize defaults.
+
+[ui]
+default_provider = "openai"         # one of: openai, anthropic, ollama, mock
+default_detail_level = "high"      # low, medium, high
+default_study_mode = "explanation_plus_quiz"  # explanation_only, explanation_plus_quiz, quiz_only
+default_temperature = 0.2
+
+[openai]
+default_model = "gpt-4o-mini"
+
+[anthropic]
+default_model = "claude-3-5-sonnet-latest"
+
+[ollama]
+default_model = "llama3.1"
+base_url = "http://localhost:11434"
